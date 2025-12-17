@@ -35,8 +35,6 @@ class DashboardController extends Controller
         Excel::store(new CloudCapacityExport, $fileName);
 
         // Send email
-        // Note: For demo without mail server, this might fail or log. 
-        // We will assume environment is set to 'log' or user understands.
         try {
             Mail::raw(
                 'Berikut terlampir file excel yang dibutuhkan. From Made Ary Wibhisana',
@@ -47,9 +45,10 @@ class DashboardController extends Controller
                 }
             );
         } catch (\Exception $e) {
-            // Log error or ignore for simplified demo
+            return back()->with('error', 'Email failed: ' . $e->getMessage());
         }
 
-        return back()->with('success', 'Excel downloaded & email sent successfully.');
+        // Return download response to user's browser
+        return response()->download(storage_path("app/{$fileName}"));
     }
 }

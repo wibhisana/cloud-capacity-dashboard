@@ -22,5 +22,7 @@ class DatabaseSeeder extends Seeder
         \App\Models\CloudCapacity::create(['cluster_id' => $clusterB->id, 'cpu' => 200, 'mem' => 512, 'is_active' => true]);
 
         \App\Models\CloudCapacity::create(['cluster_id' => $clusterC->id, 'cpu' => 80, 'mem' => 64, 'is_active' => true]);
+
+        $this->call(SalesLTSeeder::class);
     }
 }
